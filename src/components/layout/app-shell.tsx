@@ -33,6 +33,7 @@ import { hasCreatorSuite } from "@/lib/tier-limits";
 import { Logo } from "./logo";
 import { PageGuide } from "@/components/help/page-guide";
 import { WorkspaceSwitcher } from "./workspace-switcher";
+import { PaymentHoldBanner } from "./payment-hold-banner";
 import { Button } from "@/components/ui/button";
 import { Tooltip } from "@/components/ui/tooltip";
 import { useSidebarCollapsed, setSidebarCollapsed } from "@/components/providers/sidebar-provider";
@@ -443,7 +444,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <main className="flex-1 p-4 lg:p-8">{children}</main>
+        <main className="flex-1 p-4 lg:p-8">
+          <PaymentHoldBanner />
+          {children}
+        </main>
       </div>
 
       <Dialog.Root open={drawerOpen} onOpenChange={setDrawerOpen}>
