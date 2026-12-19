@@ -1,10 +1,24 @@
 "use client";
 
-import { Check, Info } from "lucide-react";
+import { Check, Gift, Info } from "lucide-react";
 import { Tooltip } from "@/components/ui/tooltip";
 import { useUnlimitedPromoEnabled } from "@/hooks/use-launch-offer";
-import { UNLIMITED_FEATURE, UNLIMITED_TOOLTIP } from "@/lib/constants";
-import { cn } from "@/lib/utils";
+import { BONUS_FEATURE, UNLIMITED_FEATURE, UNLIMITED_TOOLTIP } from "@/lib/constants";
+import { cn, formatCredits } from "@/lib/utils";
+
+/** `+300 BONUS`: the bonus credits on Creator and Studio (TIER_INFO.bonusCredits). */
+export function BonusCreditsBadge({ credits, className }: { credits: number; className?: string }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex w-fit items-center gap-1 rounded-md bg-brand px-2 py-0.5 text-[10px] leading-4 font-black tracking-[0.06em] text-on-brand uppercase",
+        className,
+      )}
+    >
+      <Gift className="size-3" aria-hidden="true" />+{formatCredits(credits)} bonus
+    </span>
+  );
+}
 
 /** `7-DAY UNLIMITED`, with the terms in its tooltip. */
 export function UnlimitedBadge({ className }: { className?: string }) {
@@ -64,7 +78,14 @@ export function PlanFeatureList({
               className={cn("mt-0.5 shrink-0 text-brand-ink", sm ? "size-3.5" : "size-4")}
               aria-hidden="true"
             />
-            {feature === UNLIMITED_FEATURE ? (
+            {feature === BONUS_FEATURE ? (
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold text-ink">
+                {feature}
+                <span className="rounded-md border border-brand-ink/40 bg-brand/10 px-2 py-0.5 text-[10px] leading-4 font-bold tracking-[0.06em] text-brand-ink uppercase">
+                  Bonus
+                </span>
+              </span>
+            ) : feature === UNLIMITED_FEATURE ? (
               <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ink">
                 {feature}
                 <UnlimitedBadge />

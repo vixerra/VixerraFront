@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Zap } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Reveal } from "@/components/marketing/reveal";
-import { PlanFeatureList } from "@/components/pricing/plan-feature-list";
+import { BonusCreditsBadge, PlanFeatureList } from "@/components/pricing/plan-feature-list";
 import {
   BillingIntervalProvider,
   BillingIntervalToggle,
@@ -142,11 +142,12 @@ function Plans() {
                   )}
                   {isOffer && <LaunchOfferMeter className="mt-4" />}
 
-                  <div className="mt-5 flex items-center gap-2 rounded-xl border border-accent-amber-ink/20 bg-accent-amber/5 px-3.5 py-2.5">
+                  <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1.5 rounded-xl border border-accent-amber-ink/20 bg-accent-amber/5 px-3.5 py-2.5">
                     <Zap className="size-4 shrink-0 text-accent-amber-ink" aria-hidden="true" />
                     <span className="font-display text-label font-semibold text-accent-amber-ink">
-                      {formatCredits(info.monthlyCredits)} credits
+                      {formatCredits(info.monthlyCredits - (info.bonusCredits ?? 0))} credits
                     </span>
+                    {info.bonusCredits ? <BonusCreditsBadge credits={info.bonusCredits} /> : null}
                     <span className="text-caption text-muted">every month</span>
                   </div>
 

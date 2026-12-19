@@ -70,6 +70,14 @@ export const FREE_INFLUENCER_PORTRAITS: Record<Tier, number> = {
 const influencerFeature = (tier: Tier) =>
   `${FREE_INFLUENCER_PORTRAITS[tier]} free AI influencer generations / month`;
 
+/**
+ * Bonus credits on Creator and Studio (2026-12-19), every month, on top of
+ * the plan's base grant. Counted in their monthlyCredits; bonusCredits and
+ * BONUS_FEATURE are how the cards show it.
+ */
+export const PLAN_BONUS_CREDITS = 300;
+export const BONUS_FEATURE = `+${PLAN_BONUS_CREDITS} bonus credits / month`;
+
 // The 7-day Wan 3.0 Unlimited line on the Creator and Studio cards, and the
 // tooltip on its badge. UNLIMITED_PROMO below describes the terms; the API's
 // copy is what enforces them.
@@ -114,6 +122,10 @@ export const TIER_INFO: Record<
     /** The size of a plan grant. Granted every calendar month when
      *  renewsMonthly is true, once ever when it isn't. */
     monthlyCredits: number;
+    /** The part of monthlyCredits sold as a bonus on the plan cards
+     *  ("2,500 credits + 300 bonus"). Already counted in monthlyCredits,
+     *  which is what every grant pays out. */
+    bonusCredits?: number;
     /**
      * Whether monthlyCredits is granted again every calendar month.
      *
@@ -254,7 +266,9 @@ export const TIER_INFO: Record<
   creator: {
     label: "Creator",
     priceMonthly: 24,
-    monthlyCredits: 2500,
+    // 2,500 + PLAN_BONUS_CREDITS since 2026-12-19.
+    monthlyCredits: 2500 + PLAN_BONUS_CREDITS,
+    bonusCredits: PLAN_BONUS_CREDITS,
     renewsMonthly: true,
     maxResolution: "1080p",
     // 60s since 2026-12-19 (was 30), for the long-take models (PixVerse V7,
@@ -272,6 +286,7 @@ export const TIER_INFO: Record<
     blockedModels: [],
     features: [
       "2,500 credits / month",
+      BONUS_FEATURE,
       influencerFeature("creator"),
       UNLIMITED_FEATURE,
       "~833 images",
@@ -293,7 +308,9 @@ export const TIER_INFO: Record<
     label: "Studio",
     priceMonthly: 49,
     // 5,500 since 2026-10-15 (was 5,000).
-    monthlyCredits: 5500,
+    // 5,500 + PLAN_BONUS_CREDITS since 2026-12-19.
+    monthlyCredits: 5500 + PLAN_BONUS_CREDITS,
+    bonusCredits: PLAN_BONUS_CREDITS,
     renewsMonthly: true,
     // Only tier allowed to spend credits on 4K (Seedance 2.0) generations.
     maxResolution: "4k",
@@ -315,6 +332,7 @@ export const TIER_INFO: Record<
     blockedModels: [],
     features: [
       "5,500 credits / month",
+      BONUS_FEATURE,
       influencerFeature("studio"),
       UNLIMITED_FEATURE,
       "~1,833 images",
