@@ -223,6 +223,25 @@ const VIDEO_COST_USD: Record<
     withReferenceVideo: { "720p": 0.085, "1080p": 0.1275 },
     minSeconds: 3,
   },
+  // Added 2026-12-19, kie.ai's model pages read that day, audio included in
+  // all three. Kling 4.5 Preview: 8.8 / 35.4 kie credits a second, which kie
+  // calls a limited-time promotion — re-read the page when it ends.
+  "kling/4.5": {
+    perSecond: { "480p": 0.044, "1080p": 0.177 },
+    minSeconds: 3,
+  },
+  // HappyWan Video: 10 / 20 / 40 kie credits a second. Input clips would be
+  // billed too; the entry takes none.
+  "alibaba/happywan": {
+    perSecond: { "480p": 0.05, "720p": 0.1, "1080p": 0.2 },
+    minSeconds: 2,
+  },
+  // PixVerse V7, text and image alike: 7.2 / 14.2 / 28.4 / 53.4 kie credits
+  // a second. Generated audio adds nothing.
+  "pixverse/v7": {
+    perSecond: { "480p": 0.036, "720p": 0.071, "1080p": 0.142, "2k": 0.267 },
+    minSeconds: 3,
+  },
   // $0.275 for a silent 5s clip, $0.55 with sound — exactly double.
   "kling/2.6": {
     perSecond: { default: 0.055 },
@@ -434,6 +453,12 @@ const IMAGE_COST_USD: Record<string, number | Record<string, number>> = {
   // kie.ai only, flat per image whatever the references
   // (kie.ai/nano-banana-2-1, read 2026-10-17).
   "google/nano-banana-2-1": { "1K": 0.02, "2K": 0.03, "4K": 0.045 },
+  // kie.ai only, its model pages read 2026-12-19. Nano Banana 3 and GPT
+  // Image 2.6 Economy are flat per image whatever the inputs; Seedream 5.5
+  // bills each input image on top, see IMAGE_PROMPT_COST_USD.
+  "google/nano-banana-3": { "1K": 0.02, "2K": 0.03, "4K": 0.045, "8K": 0.09 },
+  "openai/gpt-image-2.6": 0.025,
+  "bytedance/seedream-5.5": { "1K": 0.018, "1.5K": 0.018, "2K": 0.0315, "3K": 0.071 },
   // kie.ai quotes Grok Imagine at $0.02 — per call for two images on one
   // line, per image on its 2.0 line. The per-image reading is the dearer one.
   // Both resolutions cost the same.
@@ -483,6 +508,9 @@ const IMAGE_DEFAULT_QUALITY: Record<string, string> = {
 const IMAGE_PROMPT_COST_USD: Record<string, number> = {
   "openai/gpt-image-2": 0.005,
   "google/nano-banana-pro": 0.00536,
+  // Not tokens: $0.0072 per input image, at most three (the upload and two
+  // references, its registry cap).
+  "bytedance/seedream-5.5": 0.0216,
 };
 
 // For a model missing from the table above. Priced high on purpose: the old
@@ -495,6 +523,8 @@ const UNKNOWN_IMAGE_COST_USD = 0.05;
 const IMAGE_DEFAULT_SIZE: Record<string, string> = {
   "google/nano-banana-pro": "2K",
   "google/nano-banana-2-1": "2K",
+  "google/nano-banana-3": "2K",
+  "bytedance/seedream-5.5": "2K",
   "openai/gpt-image-2": "1024x1024",
   "bytedance/seedream-5-pro": "2K",
 };

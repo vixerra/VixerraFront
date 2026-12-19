@@ -4,7 +4,19 @@ import { VIDEO_MODELS, IMAGE_MODELS } from "@/lib/constants";
 import { modelPageHref } from "@/lib/model-seo";
 
 // Featured models lead the marquee; everything else keeps registry order.
-const FEATURED_IDS = ["bytedance/seedance-2.5", "kling/3.0", "openai/gpt-image-2", "google/nano-banana-pro"];
+const FEATURED_IDS = [
+  // The kie.ai trending models added 2026-12-19 lead the strip.
+  "pixverse/v7",
+  "kling/4.5",
+  "alibaba/happywan",
+  "google/nano-banana-3",
+  "openai/gpt-image-2.6",
+  "bytedance/seedream-5.5",
+  "bytedance/seedance-2.5",
+  "kling/3.0",
+  "openai/gpt-image-2",
+  "google/nano-banana-pro",
+];
 const featuredRank = (id: string) => {
   const i = FEATURED_IDS.indexOf(id.trim());
   return i === -1 ? FEATURED_IDS.length : i;

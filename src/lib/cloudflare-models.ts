@@ -195,6 +195,11 @@ export type CloudflareModelConfig = {
    *  MiniMax H3 Max refuses any ratio but "adaptive" beside a first frame. */
   imageStaticParams?: Record<string, string | number | boolean>;
   noImageStaticParams?: Record<string, string | number | boolean>;
+  /** Wire params dropped when the request HAS an input image, for a model
+   *  whose image task (kieImageModel) has no such field: Kling 4.5 and
+   *  PixVerse V7 take the shape from the image and their image-to-video
+   *  tasks list no aspect_ratio. */
+  imageOmitParams?: readonly string[];
   /** Some providers refuse to host the generated file and instead demand a
    *  URL to upload it to — xAI enforces exactly this for Grok video on
    *  Zero Data Retention teams ("ZDR teams must provide output.upload_url").
@@ -375,6 +380,89 @@ export const CLOUDFLARE_MODELS: CloudflareModelConfig[] = [
     // per image, so unlike Pro the references add nothing to the cost.
     referenceImages: { max: 10, cfParam: "image_input" },
     // Unused on this runtime (kie.ai answers with resultJson.resultUrls).
+    outputPath: ["image"],
+    outputKind: "url",
+  },
+  // ---------- kie.ai trending, added 2026-12-19 ----------
+  // Fields from docs.kie.ai/market/google/nano-banana-3 (read 2026-12-19).
+  // Same image_input shape as 2.1, up to 14 images, and an 8K tier. Not
+  // exposed: background, mask_url and video_url.
+  {
+    id: "google/nano-banana-3",
+    runtime: "kie",
+    kieModel: "nano-banana-3",
+    label: "Nano Banana 3",
+    provider: "Google",
+    description: "Runs on kie.ai — Google's latest Gemini image model, up to 8K and 14 reference images",
+    category: "text-to-image",
+    promptRequired: true,
+    image: "optional",
+    imageCfParam: "image_input",
+    imageParamShape: "urlArray",
+    fields: [
+      { key: "aspectRatio", cfParam: "aspect_ratio", label: "Aspect ratio", type: "select", options: ["1:1", "2:3", "3:2", "3:4", "4:3", "4:5", "5:4", "9:16", "16:9", "21:9", "1:4", "4:1", "1:8", "8:1", "auto"], defaultValue: "1:1" },
+      { key: "imageSize", cfParam: "resolution", label: "Resolution", type: "select", options: ["1K", "2K", "4K", "8K"], defaultValue: "2K" },
+      { key: "outputFormat", cfParam: "output_format", label: "Output format", type: "select", options: ["jpg", "png", "webp"], defaultValue: "png" },
+    ],
+    // kie.ai's cap on image_input, the upload included. Flat per image.
+    referenceImages: { max: 14, cfParam: "image_input" },
+    outputPath: ["image"],
+    outputKind: "url",
+  },
+  // GPT Image 2.6 through kie.ai's Economy channel (docs.kie.ai/market/gpt/
+  // gpt-image-2-6-economy-text-to-image and -image-to-image, read
+  // 2026-12-19): the same model at a flat $0.025 an image, 1K and PNG only.
+  // The Flare and Sunburst channels are billed per token, with no per-image
+  // figure to quote ahead of the run, so they aren't offered.
+  {
+    id: "openai/gpt-image-2.6",
+    runtime: "kie",
+    kieModel: "gpt-image-2-6/economy-text-to-image",
+    kieImageModel: "gpt-image-2-6/economy-image-to-image",
+    label: "GPT Image 2.6",
+    provider: "OpenAI",
+    description: "Runs on kie.ai — OpenAI's latest image model, with transparent backgrounds",
+    category: "text-to-image",
+    promptRequired: true,
+    image: "optional",
+    imageCfParam: "input_urls",
+    imageParamShape: "urlArray",
+    staticParams: { output_format: "png" },
+    fields: [
+      { key: "aspectRatio", cfParam: "aspect_ratio", label: "Aspect ratio", type: "select", options: ["1:1", "16:9", "9:16", "3:2", "2:3", "21:9", "4:3", "auto"], defaultValue: "1:1" },
+      { key: "background", cfParam: "background", label: "Background", type: "select", options: ["auto", "transparent", "opaque"], defaultValue: "auto" },
+    ],
+    // Up to 16 in input_urls, the upload first.
+    referenceImages: { max: 16, cfParam: "input_urls" },
+    outputPath: ["image"],
+    outputKind: "url",
+  },
+  // Seedream 5.5 (docs.kie.ai/market/seedream/5-5-text-to-image and
+  // 5-5-image-to-image, read 2026-12-19): two tasks, split on the image.
+  // The text task has no "auto" ratio, so neither does this entry. Each
+  // input image is billed on top of the output, so the list is held at 3
+  // (the upload and two references), which is what IMAGE_PROMPT_COST_USD
+  // prices. nsfw_checker pinned off, as on Grok.
+  {
+    id: "bytedance/seedream-5.5",
+    runtime: "kie",
+    kieModel: "seedream/5-5-text-to-image",
+    kieImageModel: "seedream/5-5-image-to-image",
+    label: "Seedream 5.5",
+    provider: "ByteDance",
+    description: "Runs on kie.ai — ByteDance's newest image model, consistent across rounds of edits",
+    category: "text-to-image",
+    promptRequired: true,
+    image: "optional",
+    imageCfParam: "image_urls",
+    imageParamShape: "urlArray",
+    staticParams: { nsfw_checker: false },
+    fields: [
+      { key: "aspectRatio", cfParam: "aspect_ratio", label: "Aspect ratio", type: "select", options: ["1:1", "4:3", "3:4", "16:9", "9:16", "2:3", "3:2", "21:9"], defaultValue: "1:1" },
+      { key: "size", cfParam: "size", label: "Size", type: "select", options: ["1K", "1.5K", "2K", "3K"], defaultValue: "2K" },
+      { key: "outputFormat", cfParam: "output_format", label: "Output format", type: "select", options: ["png", "jpeg"], defaultValue: "png" },
+    ],
+    referenceImages: { max: 3, cfParam: "image_urls" },
     outputPath: ["image"],
     outputKind: "url",
   },
@@ -1084,6 +1172,99 @@ export const CLOUDFLARE_MODELS: CloudflareModelConfig[] = [
       maxTotalSeconds: 30,
       hint: "Point at them as @video_1, @video_2…",
     },
+    outputPath: [],
+    outputKind: "url",
+  },
+  // ---------- kie.ai trending video, added 2026-12-19 ----------
+  // Kling 4.5 Preview (docs.kie.ai/market/kling/v4-5-preview-text-to-video
+  // and -image-to-video, read 2026-12-19): 3-45s in one take, picture and
+  // sound together. The image task takes a first and an optional last frame
+  // and no aspect_ratio (it follows the frame). duration is always sent:
+  // left out, kie picks a length and bills it (30s when the prompt names
+  // none).
+  {
+    id: "kling/4.5",
+    runtime: "kie",
+    kieModel: "kling-4.5-preview/text-to-video",
+    kieImageModel: "kling-4.5-preview/image-to-video",
+    label: "Kling 4.5 Preview",
+    provider: "Kling",
+    description: "3 to 45s in one take with dialogue, music and sound effects",
+    category: "text-to-video",
+    promptRequired: true,
+    image: "optional",
+    imageCfParam: "first_frame_url",
+    lastFrameCfParam: "last_frame_url",
+    imageOmitParams: ["aspect_ratio"],
+    fields: [
+      { key: "duration", cfParam: "duration", label: "Duration", type: "number", defaultValue: 5, min: 3, max: 45, helperText: "seconds" },
+      { key: "resolution", cfParam: "resolution", label: "Resolution", type: "select", options: ["480p", "1080p"], defaultValue: "1080p" },
+      { key: "aspectRatio", cfParam: "aspect_ratio", label: "Aspect ratio", type: "select", options: ["auto", "16:9", "9:16", "1:1", "4:3", "3:4", "21:9"], defaultValue: "16:9", helperText: "Follows the image when one is uploaded" },
+    ],
+    imageLimits: { minSide: 300, maxSide: 65536, minAspect: 0.4, maxAspect: 2.5 },
+    alwaysHasAudio: true,
+    outputPath: [],
+    outputKind: "url",
+  },
+  // HappyWan (docs.kie.ai/market/happywan/video, read 2026-12-19): Alibaba's
+  // model, one task for text, frames or references, sound generated with
+  // the picture. Resolutions are spelled "1080P" on the wire, kept lowercase
+  // here for credit-estimate. duration's -1 ("model picks") isn't offered:
+  // kie bills whatever length it picks. Reference clips and audio, and the
+  // 4K "Prime" variant, aren't wired up.
+  {
+    id: "alibaba/happywan",
+    runtime: "kie",
+    kieModel: "happywan/video",
+    label: "HappyWan",
+    provider: "Alibaba",
+    description: "Picture and sound together, from text, frames or up to 9 reference images",
+    category: "text-to-video",
+    promptRequired: true,
+    image: "optional",
+    imageCfParam: "first_frame_url",
+    lastFrameCfParam: "last_frame_url",
+    staticParams: { nsfw_checker: false },
+    fields: [
+      { key: "duration", cfParam: "duration", label: "Duration", type: "number", defaultValue: 5, min: 2, max: 45, helperText: "seconds" },
+      { key: "resolution", cfParam: "resolution", label: "Resolution", type: "select", options: ["480p", "720p", "1080p"], defaultValue: "720p", cfValueMap: { "480p": "480P", "720p": "720P", "1080p": "1080P" } },
+      { key: "aspectRatio", cfParam: "aspect_ratio", label: "Aspect ratio", type: "select", options: ["adaptive", "16:9", "9:16", "1:1", "4:3", "3:4", "21:9"], defaultValue: "16:9" },
+      { key: "audio", cfParam: "audio", label: "Native audio", type: "switch", defaultValue: true },
+    ],
+    referenceImages: {
+      max: 9,
+      cfParam: "reference_image_urls",
+      exclusiveWithFrames: true,
+      hint: "Refer to them in the prompt as Image1, Image2 and so on, in upload order.",
+    },
+    imageLimits: { minSide: 240, maxSide: 8000, minAspect: 0.125, maxAspect: 8 },
+    outputPath: [],
+    outputKind: "url",
+  },
+  // PixVerse V7 (docs.kie.ai/market/pixverse/v7-text-to-video and
+  // v7-image-to-video, read 2026-12-19): 3-60s up to 2K with sound. The
+  // image task takes the image in image_urls (exactly one) and no
+  // aspect_ratio. The resolution goes out as `quality`.
+  {
+    id: "pixverse/v7",
+    runtime: "kie",
+    kieModel: "pixverse-v7/text-to-video",
+    kieImageModel: "pixverse-v7/image-to-video",
+    label: "PixVerse V7",
+    provider: "PixVerse",
+    description: "3 to 60s up to 2K, with generated sound",
+    category: "text-to-video",
+    promptRequired: true,
+    image: "optional",
+    imageCfParam: "image_urls",
+    imageParamShape: "urlArray",
+    imageOmitParams: ["aspect_ratio"],
+    fields: [
+      { key: "duration", cfParam: "duration", label: "Duration", type: "number", defaultValue: 5, min: 3, max: 60, helperText: "seconds" },
+      { key: "resolution", cfParam: "quality", label: "Resolution", type: "select", options: ["480p", "720p", "1080p", "2k"], defaultValue: "720p" },
+      { key: "aspectRatio", cfParam: "aspect_ratio", label: "Aspect ratio", type: "select", options: ["16:9", "9:16", "1:1", "4:3", "3:4", "3:2", "2:3", "21:9"], defaultValue: "16:9", helperText: "Follows the image when one is uploaded" },
+      { key: "generateAudio", cfParam: "generate_audio_switch", label: "Generate audio", type: "switch", defaultValue: true },
+    ],
     outputPath: [],
     outputKind: "url",
   },

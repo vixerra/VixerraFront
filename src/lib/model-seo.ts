@@ -410,6 +410,76 @@ export const MODEL_PAGES: ModelPageContent[] = [
     ],
   },
 
+  {
+    slug: "kling-4-5",
+    id: "kling/4.5",
+    tagline: "Kling's long-take video model, with dialogue, music and effects in one pass",
+    intro:
+      "Kling 4.5 Preview is built for stories that need room. It renders a multi-shot sequence as one continuous generation, with the dialogue, score and sound effects produced alongside the picture, and it can start from a still and land on a chosen closing frame.",
+    strengths: [
+      "Long single takes, so a scene plays out without stitching clips together",
+      "Dialogue, music and sound effects generated with the picture",
+      "Opening and closing frames to pin where a shot starts and ends",
+      "Shot-by-shot prompts with hard cuts inside one generation",
+    ],
+    useCases: [
+      "Short narrative scenes with spoken lines and a soundtrack",
+      "Product stories that move through several shots in one render",
+      "Animating a key visual into a full sequence that ends on a set frame",
+    ],
+    prompts: [
+      "Three shots with hard cuts: a lonely roadside diner at 2 a.m. in the rain, a waitress refilling coffee at the counter, a trucker looking up as headlights sweep the window",
+      "A mountain biker drops out of a wooden start gate and races down a rooty forest trail, dust exploding behind the rear wheel, fast tracking shots between the pines",
+      "A street musician tunes a cello under a railway bridge, then plays as a train passes overhead and pigeons scatter",
+    ],
+  },
+  {
+    slug: "happywan",
+    id: "alibaba/happywan",
+    tagline: "Alibaba's video model that generates picture and sound together",
+    intro:
+      "HappyWan is Alibaba's latest video model, generating the soundtrack with the picture rather than adding it afterwards. Start from a prompt, pin the first and last frames, or hand it a set of reference images to keep characters, products and settings consistent through the clip.",
+    strengths: [
+      "Sound generated with the picture, or switched off for a silent clip",
+      "Opening and closing frames to control where the shot begins and ends",
+      "Several reference images, named in the prompt, for consistent characters and products",
+      "An adaptive aspect ratio that follows the inputs",
+    ],
+    useCases: [
+      "Ads that combine a product, a presenter and a setting from separate references",
+      "Short social clips with ambience and effects built in",
+      "Transitions between two stills, from a set first frame to a set last frame",
+    ],
+    prompts: [
+      "Image1 walks into the café from Image2, orders at the counter and smiles at the barista, warm afternoon light, ambient chatter",
+      "A paper boat drifts down a rain-filled gutter past glowing shop windows, close tracking shot, soft rain sounds",
+      "Slow dolly across a market stall of ripe citrus at dawn as the vendor stacks crates, gentle street noise",
+    ],
+  },
+  {
+    slug: "pixverse-v7",
+    id: "pixverse/v7",
+    tagline: "PixVerse's video model for long clips up to 2K, with sound",
+    intro:
+      "PixVerse V7 turns a prompt or a single image into a clip with sound, at lengths most models stop well short of and resolutions up to 2K. It is a good fit when a shot has to run long enough to be cut down later, or when the output is headed for a large screen.",
+    strengths: [
+      "Long clips from a single prompt",
+      "Output up to 2K",
+      "Audio generated with the clip at no extra cost",
+      "Image-to-video that keeps the uploaded image's framing",
+    ],
+    useCases: [
+      "B-roll long enough to edit several cuts from",
+      "Animating a still product shot or illustration",
+      "Large-format screens and presentations that need more than 1080p",
+    ],
+    prompts: [
+      "Sunset over a rocky coastline, the camera slowly pushes in as waves roll onto the sand",
+      "A hot air balloon festival at dawn, dozens of balloons lifting off one by one over misty fields",
+      "Time-lapse of a city intersection from a rooftop as day turns to night and the traffic lights trail",
+    ],
+  },
+
   // ---------------------------------------------------------------- image
   {
     slug: "gpt-image-2",
@@ -478,6 +548,75 @@ export const MODEL_PAGES: ModelPageContent[] = [
       "The same red-haired explorer from the reference images, now standing on a glacier at sunrise, wind in her coat, cinematic wide shot",
       "A minimalist web banner for a coffee brand, the product from the reference on the right, warm morning light, lots of empty space on the left",
       "A comic-style vertical strip in four panels showing a cat stealing a croissant from a bakery counter",
+    ],
+  },
+  {
+    slug: "nano-banana-3",
+    id: "google/nano-banana-3",
+    tagline: "Google's latest Gemini image model, up to 8K with a deep reference stack",
+    intro:
+      "Nano Banana 3 is the newest of Google's Gemini image line and the highest-resolution image model on Vixlens. It reads a large stack of reference images alongside the prompt, so a character, product or brand look carries across a whole series, and it renders text cleanly inside the frame.",
+    strengths: [
+      "Output up to 8K for print and large-format work",
+      "A large stack of reference images in one request",
+      "Clean text rendering for titles, labels and signage",
+      "Extreme banner and strip formats as well as the usual ratios",
+    ],
+    useCases: [
+      "Print artwork and billboards that need real resolution",
+      "Campaign series that keep a character or product consistent",
+      "Illustrated maps, posters and packaging with legible lettering",
+    ],
+    prompts: [
+      "A hand-drawn travel map of a small coastal town at golden hour, a lighthouse on the cliff, a compass rose in the corner, titled 'Harbor Lane' in serif lettering",
+      "The product from the reference images on a stone plinth in a sunlit greenhouse, editorial still life, soft shadows",
+      "A wide banner of a night market street, paper lanterns overhead, steam rising from food stalls",
+    ],
+  },
+  {
+    slug: "gpt-image-2-6",
+    id: "openai/gpt-image-2.6",
+    tagline: "OpenAI's latest image model, with transparent backgrounds",
+    intro:
+      "GPT Image 2.6 is the newest of OpenAI's image models on Vixlens. It keeps the strong text handling of the GPT Image line, edits and combines uploaded images on instruction, and can return a subject on a transparent background ready to drop into a layout.",
+    strengths: [
+      "Transparent backgrounds for cut-outs, stickers and icons",
+      "Edits and combines uploaded images from a plain instruction",
+      "Readable text inside the image",
+      "A low, flat cost per image",
+    ],
+    useCases: [
+      "Product cut-outs for e-commerce and ads",
+      "Stickers, icons and assets for design systems",
+      "Quick edits to an existing image without leaving the composer",
+    ],
+    prompts: [
+      "A ceramic coffee mug in matte sage glaze, studio product shot, transparent background",
+      "A sunlit studio shelf of hand-thrown mugs, with a small paper tag on the middle shelf that reads \"BATCH 07\"",
+      "A flat sticker of a smiling cactus wearing sunglasses, bold outline, transparent background",
+    ],
+  },
+  {
+    slug: "seedream-5-5",
+    id: "bytedance/seedream-5.5",
+    tagline: "ByteDance's newest image model, steady across rounds of edits",
+    intro:
+      "Seedream 5.5 is ByteDance Seed's latest image model. Its strength is editing: it changes what the instruction asks for and leaves the rest of the picture alone, so an image can be refined step by step without drifting, and it renders commercial photography with a clean, realistic finish.",
+    strengths: [
+      "Edits that leave the untouched parts of the image as they were",
+      "Realistic commercial photography",
+      "Several sizes, from quick drafts to high-resolution finals",
+      "Edits guided by additional reference images",
+    ],
+    useCases: [
+      "E-commerce hero images and product photography",
+      "Refining one image over several rounds of changes",
+      "Swapping materials, colours or backgrounds while keeping the subject",
+    ],
+    prompts: [
+      "A premium skincare hero image: a glass serum bottle on a white display stand under soft light, commercial photography",
+      "Keep the model's pose and dress shape unchanged, change the dress material from silver metal to clear flowing water",
+      "A minimalist living room in warm oak and linen, morning light through sheer curtains, architectural photography",
     ],
   },
   {

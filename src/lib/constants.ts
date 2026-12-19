@@ -257,7 +257,10 @@ export const TIER_INFO: Record<
     monthlyCredits: 2500,
     renewsMonthly: true,
     maxResolution: "1080p",
-    maxDurationSeconds: 30,
+    // 60s since 2026-12-19 (was 30), for the long-take models (PixVerse V7,
+    // Kling 4.5, HappyWan). Credits are billed per second, so a longer clip
+    // only costs more credits; each model keeps its own max.
+    maxDurationSeconds: 60,
     concurrentGenerations: 3,
     rolloverMonths: 1,
     commercialLicense: true,
@@ -294,7 +297,10 @@ export const TIER_INFO: Record<
     renewsMonthly: true,
     // Only tier allowed to spend credits on 4K (Seedance 2.0) generations.
     maxResolution: "4k",
-    maxDurationSeconds: 30,
+    // 60s since 2026-12-19 (was 30), for the long-take models (PixVerse V7,
+    // Kling 4.5, HappyWan). Credits are billed per second, so a longer clip
+    // only costs more credits; each model keeps its own max.
+    maxDurationSeconds: 60,
     concurrentGenerations: 5,
     rolloverMonths: 1,
     commercialLicense: true,
@@ -459,6 +465,8 @@ export const MODEL_POPULARITY: readonly string[] = [
   // video
   "bytedance/seedance-2.5",
   "bytedance/seedance-2.0-mini",
+  // New on 2026-12-19 (kie.ai trending): each heads its provider group.
+  "kling/4.5",
   // New on 2026-10-23: heads the Kling group, where Kling already sat.
   "kling/4.0",
   "kling/2.6",
@@ -474,6 +482,7 @@ export const MODEL_POPULARITY: readonly string[] = [
   "minimax/h3-max",
   "minimax/hailuo-2.3",
   // New on 2026-10-10: heads the Alibaba group, ahead of Wan 2.7.
+  "alibaba/happywan",
   "alibaba/wan-3.0",
   "alibaba/wan-2.7-i2v",
   "kling/3.0-omni",
@@ -484,15 +493,20 @@ export const MODEL_POPULARITY: readonly string[] = [
   "black-forest-labs/flux-3-video",
   "alibaba/hh1.1-i2v",
   "pruna/p-video",
+  "pixverse/v7",
   // image
   "google/nano-banana-2-lite",
   "google/nano-banana-pro",
   // New on 2026-10-17: beside Pro, below 2 Lite so the composer default stays.
   "google/nano-banana-2-1",
+  // New on 2026-12-19, below 2 Lite so the image composer default stays.
+  "google/nano-banana-3",
+  "bytedance/seedream-5.5",
   "bytedance/seedream-4.5",
   "@cf/leonardo/lucid-origin",
   "recraft/recraftv4-1",
   "bytedance/seedream-5-pro",
+  "openai/gpt-image-2.6",
   "openai/gpt-image-2",
   "xai/grok-imagine-image",
   "bytedance/seedream-5-lite",

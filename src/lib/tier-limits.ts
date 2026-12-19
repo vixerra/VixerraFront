@@ -15,7 +15,9 @@ export const RESOLUTION_RANK: Record<string, number> = {
   "720p": 3,
   "768p": 4,
   "1080p": 5,
-  "4k": 6,
+  // PixVerse V7. Unranked, it would skip the plan check entirely.
+  "2k": 6,
+  "4k": 7,
 };
 
 type TierLimits = { maxResolution: string; maxDurationSeconds: number };
