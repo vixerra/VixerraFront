@@ -8,6 +8,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { appHref, PRIMARY_CTA } from "@/lib/hosts";
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
+import { GiftWheelButton } from "@/components/wheel/gift-wheel";
 
 const NAV_LINKS = [
   { href: "/features", label: "Features" },
@@ -51,6 +52,8 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center justify-end gap-2 lg:flex">
+          {/* Visitors see it too: spinning asks them to sign up first. */}
+          <GiftWheelButton />
           {isAuthed ? (
             <Link href={appHref("/dashboard")} prefetch={false} className={buttonVariants({ size: "sm" })}>
               Dashboard
@@ -73,6 +76,7 @@ export function Header() {
         </div>
 
         <div className="flex items-center justify-end gap-2 lg:hidden">
+          <GiftWheelButton />
           {!isAuthed && (
             <Link
               href={PRIMARY_CTA.href}

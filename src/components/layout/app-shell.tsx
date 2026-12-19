@@ -38,6 +38,7 @@ import { Button } from "@/components/ui/button";
 import { Tooltip } from "@/components/ui/tooltip";
 import { useSidebarCollapsed, setSidebarCollapsed } from "@/components/providers/sidebar-provider";
 import { useWorkspace } from "@/components/providers/workspace-provider";
+import { GiftWheelButton } from "@/components/wheel/gift-wheel";
 import {
   DropdownRoot,
   DropdownTrigger,
@@ -402,6 +403,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
           <div className="flex items-center gap-3">
             <PageGuide />
+            {/* Renders nothing once this account has spun. */}
+            <GiftWheelButton />
             <CreditsBadge />
 
             <DropdownRoot>
