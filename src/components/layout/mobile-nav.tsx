@@ -23,7 +23,7 @@ export function MobileNav({ isAuthed }: { isAuthed: boolean }) {
   const pathname = usePathname();
   const close = () => setOpen(false);
 
-  // Header applies backdrop-blur-lg to itself (see header.tsx) — a
+  // The header used to apply backdrop-blur-lg to itself — a
   // backdrop-filter on an ancestor makes the browser treat
   // position:fixed descendants as fixed to *that element's* box instead of
   // the viewport, so this panel would collapse down to the header's own

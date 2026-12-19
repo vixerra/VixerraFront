@@ -137,7 +137,9 @@ export function LaunchCarousel({ slides }: { slides: LaunchSlide[] }) {
             aria-label={`${i + 1} of ${slides.length}: ${slide.label}`}
             // Off-screen slides stay out of the tab order.
             inert={i !== active}
-            className="w-full shrink-0 snap-center snap-always"
+            // Hidden slides' looping animations (the drifting stills under a
+            // glass button) would otherwise keep repainting off screen.
+            className="w-full shrink-0 snap-center snap-always [&[inert]_*]:[animation-play-state:paused]"
           >
             {slide.content}
           </div>

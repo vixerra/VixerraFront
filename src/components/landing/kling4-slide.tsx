@@ -49,7 +49,7 @@ export function Kling4Slide() {
           <span className="rounded-md bg-brand px-2.5 py-1 text-caption font-black tracking-wide text-on-brand uppercase">
             New model
           </span>
-          <span className="rounded-md border border-accent-hot-ink/40 bg-black/40 px-2.5 py-1 text-caption font-black tracking-wide text-accent-hot-ink uppercase backdrop-blur-sm">
+          <span className="rounded-md border border-accent-hot-ink/40 bg-black/60 px-2.5 py-1 text-caption font-black tracking-wide text-accent-hot-ink uppercase">
             Up to 30s · native audio
           </span>
         </div>

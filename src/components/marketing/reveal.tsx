@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { fadeUpVariants } from "@/lib/animations";
 
 /**
- * Fades + slides + blurs an element in the first time it scrolls into view,
+ * Fades + slides an element in the first time it scrolls into view,
  * per the design system's fadeUpVariants (§5.3 Fade Up on Scroll).
  * prefers-reduced-motion users get the fully-visible end state immediately —
  * Framer Motion animations run outside CSS transitions/keyframes, so this

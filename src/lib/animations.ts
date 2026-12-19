@@ -18,19 +18,20 @@ export const durations = {
   cinematic: 1.2,
 } as const;
 
-// Fade-up-with-blur used by <Reveal> and any section entering on scroll.
+// Fade-up used by <Reveal> and any section entering on scroll. Opacity and
+// transform only, so it runs on the compositor: the blur it used to animate
+// re-rasterised whole sections (carousel, plans) on every frame, and left a
+// filter layer behind on each one for the rest of the visit.
 export const fadeUpVariants = {
   hidden: {
     opacity: 0,
-    y: 60,
-    filter: "blur(4px)",
+    y: 24,
   },
   visible: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: {
-      duration: durations.slow,
+      duration: durations.normal + 0.1,
       ease: easing.elegant,
     },
   },

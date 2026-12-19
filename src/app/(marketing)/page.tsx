@@ -8,13 +8,9 @@ import { PlansSection } from "@/components/landing/plans-section";
 import { SeedancePromoBanner } from "@/components/landing/seedance-promo-banner";
 import { Wan3UnlimitedBanner } from "@/components/landing/wan3-unlimited-banner";
 import { FeatureLaunches } from "@/components/landing/feature-launches";
-import { FeaturesShowcase } from "@/components/landing/features-showcase";
-import { CapabilityConcepts } from "@/components/landing/capability-concepts";
 import { HowItWorks } from "@/components/landing/how-it-works";
 import { LightBeam } from "@/components/marketing/light-beam";
 import { ModelStrip } from "@/components/landing/model-strip";
-import { ModelCarousel } from "@/components/landing/model-carousel";
-import { ShowcaseTabs } from "@/components/landing/showcase-tabs";
 import { Personas } from "@/components/landing/personas";
 import { CreatorUseCases } from "@/components/landing/creator-use-cases";
 import { TrustBar } from "@/components/landing/trust-bar";
@@ -34,12 +30,7 @@ export default function LandingPage() {
           emitted from the same data the page renders (TIER_INFO, HOME_FAQS)
           rather than restated. Organization and WebSite come from the
           marketing layout. */}
-      <JsonLd
-        data={[
-          softwareApplicationJsonLd,
-          faqPageJsonLd(HOME_FAQS),
-        ]}
-      />
+      <JsonLd data={[softwareApplicationJsonLd, faqPageJsonLd(HOME_FAQS)]} />
       {/* Proof first, then what's new, then the one current offer: who
           already uses it and whose models it runs, the launches (new models
           and features in one carousel), and a single promo. The plans come
@@ -49,30 +40,10 @@ export default function LandingPage() {
       <FeatureLaunches />
       {HOME_PROMO === "wan3-unlimited" && <Wan3UnlimitedBanner />}
       {HOME_PROMO === "seedance" && <SeedancePromoBanner />}
-      {/*<FeaturesShowcase />
-      <CapabilityConcepts />*/}
       <HowItWorks />
 
       <LightBeam className="container-page" />
       <ModelStrip />
-
-      {/*<section id="showcase" className="container-page py-20 sm:py-28">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-heading font-bold text-ink">See it in action</h2>
-          <p className="mt-4 text-body text-muted">
-            Real output from the models behind Vixlens — no cherry-picked renders, just what
-            the pipeline produces. Tap any card to try that exact model yourself.
-          </p>
-        </div>
-
-        <div className="mt-12">
-          <ModelCarousel />
-        </div>
-
-        <div className="mt-14">
-          <ShowcaseTabs />
-        </div>
-      </section>*/}
 
       <Personas />
       <CreatorUseCases />

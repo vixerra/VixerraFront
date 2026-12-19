@@ -47,11 +47,3 @@ export function TrustBar() {
     </section>
   );
 }
-
-export function PlaceholderTag() {
-  return (
-    <span className="rounded-full border border-accent-amber-ink/40 bg-accent-amber/10 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-accent-amber-ink uppercase">
-      Placeholder · dev only
-    </span>
-  );
-}

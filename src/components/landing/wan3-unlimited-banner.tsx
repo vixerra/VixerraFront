@@ -25,7 +25,8 @@ export function Wan3UnlimitedBanner() {
         <Link
           ref={containerRef}
           href="/pricing"
-          className="group relative block min-h-[440px] overflow-hidden rounded-[28px] border border-line bg-black transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-glow-sm sm:min-h-[480px]"
+          className="group relative block min-h-[440px] overflow-hidden rounded-[28px] border border-line bg-black bg-cover bg-center transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-glow-sm sm:min-h-[480px]"
+          style={{ backgroundImage: "url(/media/videos/wan3-unlimited.jpg)" }}
         >
           {hasLoadedOnce && (
             <video
@@ -35,6 +36,7 @@ export function Wan3UnlimitedBanner() {
               loop
               playsInline
               preload="none"
+              poster="/media/videos/wan3-unlimited.jpg"
               aria-hidden="true"
             >
               <source src="/media/videos/wan3-unlimited.mp4" type="video/mp4" />
@@ -53,7 +55,7 @@ export function Wan3UnlimitedBanner() {
               <span className="rounded-md bg-brand px-2.5 py-1 text-caption font-black tracking-wide text-on-brand uppercase">
                 Now live
               </span>
-              <span className="rounded-md border border-accent-hot-ink/40 bg-black/40 px-2.5 py-1 text-caption font-black tracking-wide text-accent-hot-ink uppercase backdrop-blur-sm">
+              <span className="rounded-md border border-accent-hot-ink/40 bg-black/60 px-2.5 py-1 text-caption font-black tracking-wide text-accent-hot-ink uppercase">
                 {UNLIMITED_PROMO.days} days unlimited
               </span>
             </div>

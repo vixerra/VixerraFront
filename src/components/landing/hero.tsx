@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { SEEDANCE_MODEL_ID } from "@/lib/constants";
+import { useLazyVideo } from "@/hooks/use-lazy-video";
 import { useMe } from "@/hooks/use-me";
 import { appHref, PRIMARY_CTA } from "@/lib/hosts";
 import { openFeatureAnnouncement } from "@/lib/feature-announcement";
@@ -42,7 +43,10 @@ const NODES = [
   {
     kind: "video" as const,
     label: "Output · Seedance",
-    url: "/media/videos/01_seedance_2_0_1b29ad9ce6.mp4",
+    // A 640px cut of the Seedance showcase clip: the node is at most 256px
+    // wide, so the 1284px original was ~4x the bytes for nothing.
+    url: "/media/videos/hero-seedance.mp4",
+    poster: "/media/videos/hero-seedance.jpg",
     className: "right-[2.5%] top-[10%] w-52 xl:w-64",
     aspect: "aspect-video",
     side: "right" as const,
@@ -93,6 +97,36 @@ function Wire({ side }: { side: "left" | "right" }) {
   );
 }
 
+/** The node canvas's clip. Mounted only once on screen, so phones (where the
+ *  canvas is display:none and never intersects) download nothing, and paused
+ *  whenever the hero scrolls away instead of decoding behind the page. */
+function NodeVideo({ url, poster }: { url: string; poster?: string }) {
+  const { containerRef, videoRef, hasLoadedOnce } = useLazyVideo<HTMLDivElement>();
+
+  return (
+    <div
+      ref={containerRef}
+      className="h-full w-full bg-cover bg-center"
+      style={poster ? { backgroundImage: `url(${poster})` } : undefined}
+    >
+      {hasLoadedOnce && (
+        <video
+          ref={videoRef}
+          className="h-full w-full object-cover"
+          muted
+          loop
+          playsInline
+          preload="none"
+          poster={poster}
+          aria-hidden="true"
+        >
+          <source src={url} type="video/mp4" />
+        </video>
+      )}
+    </div>
+  );
+}
+
 export function Hero() {
   const shouldReduceMotion = useReducedMotion();
   const { data: user } = useMe();
@@ -127,19 +161,10 @@ export function Hero() {
               </div>
               <div className={cn("mx-1.5 mb-1.5 overflow-hidden rounded-xl", node.aspect)}>
                 {node.kind === "video" ? (
-                  <video
-                    className="h-full w-full object-cover"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                  >
-                    <source src={node.url} type="video/mp4" />
-                  </video>
+                  <NodeVideo url={node.url} poster={node.poster} />
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element -- local asset from public/media, decorative collage
-                  <img src={node.url} alt={node.alt} className="h-full w-full object-cover" />
+                  <img src={node.url} alt={node.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                 )}
               </div>
             </motion.div>

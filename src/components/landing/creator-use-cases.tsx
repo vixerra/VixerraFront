@@ -57,7 +57,8 @@ function UseCaseVideo({ url, className }: { url: string; className?: string }) {
 
 export function CreatorUseCases() {
   return (
-    <section className="border-t border-line py-20 sm:py-28">
+    // #showcase is the target of the hero's "See what it makes".
+    <section id="showcase" className="scroll-mt-20 border-t border-line py-20 sm:py-28">
       <Reveal className="container-page mx-auto max-w-2xl text-center">
         <h2 className="text-heading font-bold text-ink">How creators are using Vixlens&apos; AI video maker</h2>
         <p className="mt-4 text-body text-muted">

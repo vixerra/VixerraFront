@@ -25,8 +25,10 @@ export function Header() {
   const isAuthed = Boolean(user);
   const pathname = usePathname();
 
+  // Near-opaque instead of backdrop-blur: a blurred sticky bar re-samples
+  // whatever scrolls under it on every frame, videos included.
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-surface/90 backdrop-blur-lg">
+    <header className="sticky top-0 z-20 border-b border-line bg-surface/95">
       <div className="container-page grid h-16 grid-cols-[1fr_auto] items-center gap-6 lg:grid-cols-[1fr_auto_1fr]">
         <Logo />
 
