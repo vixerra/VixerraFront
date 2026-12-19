@@ -30,6 +30,10 @@ export type Me = {
     name: string;
     role: "owner" | "creator" | "editor" | "viewer";
   } | null;
+  /** True while this account's own renewal payment has failed and Stripe is
+   *  still retrying. Premium is already held (tier is Free); the app asks the
+   *  user to pay or update their card. */
+  paymentHold: boolean;
   /** When the address was confirmed (signup link, reset link or Google).
    *  Null only for an account that predates the check and was never
    *  backfilled — a session can't otherwise exist for an unverified one. */
