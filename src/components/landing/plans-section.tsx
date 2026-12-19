@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Zap } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Reveal } from "@/components/marketing/reveal";
-import { BonusCreditsBadge, PlanFeatureList } from "@/components/pricing/plan-feature-list";
+import { PlanBonusBanner, PlanFeatureList } from "@/components/pricing/plan-feature-list";
 import {
   BillingIntervalProvider,
   BillingIntervalToggle,
@@ -147,9 +147,15 @@ function Plans() {
                     <span className="font-display text-label font-semibold text-accent-amber-ink">
                       {formatCredits(info.monthlyCredits - (info.bonusCredits ?? 0))} credits
                     </span>
-                    {info.bonusCredits ? <BonusCreditsBadge credits={info.bonusCredits} /> : null}
                     <span className="text-caption text-muted">every month</span>
                   </div>
+                  {info.bonusCredits ? (
+                    <PlanBonusBanner
+                      credits={info.bonusCredits}
+                      baseCredits={info.monthlyCredits - info.bonusCredits}
+                      className="mt-3"
+                    />
+                  ) : null}
 
                   {/* Creator's is the only yellow button: Starter wears the
                       launch badge's violet outline, Studio the plain grey. */}

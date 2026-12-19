@@ -8,6 +8,7 @@ import {
   TIER_INFO,
   CREDIT_VALUE_USD,
   ANNUAL_PRICE,
+  BONUS_FEATURE,
   LAUNCH_OFFER,
   UNLIMITED_PROMO,
   WAN3_CREDITS_PER_SECOND_FROM,
@@ -21,7 +22,7 @@ import {
 } from "@/components/landing/launch-offer";
 import { ModelCarousel } from "@/components/landing/model-carousel";
 import { PlanCta } from "@/components/pricing/plan-cta";
-import { PlanFeatureList } from "@/components/pricing/plan-feature-list";
+import { PlanBonusBanner, PlanFeatureList } from "@/components/pricing/plan-feature-list";
 import {
   BillingIntervalProvider,
   BillingIntervalToggle,
@@ -164,8 +165,16 @@ export default function PricingPage() {
                     suffixClassName="text-body-sm text-muted"
                   />
                   <PricingPromoBadge tier={tier} />
+                  {info.bonusCredits ? (
+                    <PlanBonusBanner
+                      credits={info.bonusCredits}
+                      baseCredits={info.monthlyCredits - info.bonusCredits}
+                      className="mt-5"
+                    />
+                  ) : null}
                   <PlanFeatureList
-                    features={info.features}
+                    // The banner above already says it.
+                    features={info.features.filter((f) => f !== BONUS_FEATURE)}
                     note={info.featuresNote}
                     className="mt-6 flex-1"
                   />
