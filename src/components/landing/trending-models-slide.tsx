@@ -77,7 +77,7 @@ const BEST = VIDEO_CARDS[0];
  */
 export function TrendingModelsSlide() {
   return (
-    <div className="relative isolate h-full overflow-hidden rounded-[28px] border border-line bg-surface-2 p-7 sm:p-10 lg:p-14">
+    <div className="relative isolate h-full overflow-hidden rounded-[28px] border border-line bg-surface-2 p-5 sm:p-10 lg:p-14">
       <div
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
@@ -96,7 +96,7 @@ export function TrendingModelsSlide() {
         </span>
       </div>
 
-      <h3 className="mt-5 max-w-3xl text-[36px] leading-[0.98] font-black tracking-tight text-ink sm:text-5xl">
+      <h3 className="mt-5 max-w-3xl text-[32px] leading-[0.98] font-black tracking-tight text-ink sm:text-5xl">
         More seconds.
         <span className="mt-1 block">
           <span className="mark-lime">Fewer credits.</span>
@@ -109,14 +109,16 @@ export function TrendingModelsSlide() {
         the {TIER_INFO[REFERENCE_TIER].label} plan.
       </p>
 
-      <ul className="mt-8 grid gap-4 md:grid-cols-3">
+      {/* Compact on phones, where the three stack: the big number shrinks and
+          the per-second line goes, so the slide isn't two screens tall. */}
+      <ul className="mt-6 grid gap-3 md:mt-8 md:grid-cols-3 md:gap-4">
         {VIDEO_CARDS.map((card) => (
           <li key={card.id}>
             <Link
               href={appHref(`/generate?model=${encodeURIComponent(card.id)}`)}
               prefetch={false}
               className={cn(
-                "group flex h-full flex-col rounded-2xl border bg-surface-3/40 p-5 transition-[transform,border-color] hover:-translate-y-0.5",
+                "group flex h-full flex-col rounded-2xl border bg-surface-3/40 p-4 transition-[transform,border-color] md:p-5 hover:-translate-y-0.5",
                 card === BEST ? "border-brand-ink/60" : "border-line hover:border-border-strong",
               )}
             >
@@ -132,8 +134,8 @@ export function TrendingModelsSlide() {
                 )}
               </div>
 
-              <p className="mt-5 flex items-baseline gap-2">
-                <span className="text-[56px] leading-none font-black tracking-tight text-ink">
+              <p className="mt-3 flex items-baseline gap-2 md:mt-5">
+                <span className="text-[44px] leading-none md:text-[56px] font-black tracking-tight text-ink">
                   {card.seconds}s
                 </span>
                 <span className="inline-flex items-center gap-1 text-caption text-muted">
@@ -142,15 +144,15 @@ export function TrendingModelsSlide() {
                 </span>
               </p>
 
-              <p className="mt-3 text-body text-ink-soft">
+              <p className="mt-2 text-body text-ink-soft md:mt-3">
                 for <span className="font-black text-brand-ink">{formatCredits(card.credits)} credits</span>{" "}
                 <span className="text-muted">≈ {usd(card.credits)}</span>
               </p>
-              <p className="mt-1 font-mono text-caption text-text-tertiary">
+              <p className="mt-1 hidden font-mono text-caption text-text-tertiary md:block">
                 ~{card.perSecond.toFixed(1)} credits/sec · {card.resolution} · up to {card.top.replace(/k$/, "K")}
               </p>
 
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-caption font-bold tracking-wide text-brand-ink uppercase">
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-caption md:pt-5 font-bold tracking-wide text-brand-ink uppercase">
                 Try {card.label}
                 <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </span>

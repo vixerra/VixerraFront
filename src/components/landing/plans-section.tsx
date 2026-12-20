@@ -90,7 +90,7 @@ function Plans() {
               <Reveal key={tier} delayMs={index * 100} className="h-full">
                 <div
                   className={cn(
-                    "relative flex h-full flex-col rounded-2xl border bg-surface-2 p-8 transition-[border-color,box-shadow,transform] duration-500 ease-out",
+                    "relative flex h-full flex-col rounded-2xl border bg-surface-2 p-6 sm:p-8 transition-[border-color,box-shadow,transform] duration-500 ease-out",
                     isPopular
                       ? "border-brand-ink/50 shadow-glow-md lg:-translate-y-4"
                       : isOffer

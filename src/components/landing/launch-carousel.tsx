@@ -22,6 +22,8 @@ export function LaunchCarousel({ slides }: { slides: LaunchSlide[] }) {
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [trackHeight, setTrackHeight] = useState<number>();
   const reduceMotion = useReducedMotion();
 
   const goTo = useCallback((index: number) => {
@@ -62,6 +64,31 @@ export function LaunchCarousel({ slides }: { slides: LaunchSlide[] }) {
     return () => observer.disconnect();
   }, []);
 
+  // On phones the tabs scroll sideways: keep the active one in view. Scrolls
+  // the tab row only — scrollIntoView would also move the page.
+  useEffect(() => {
+    const row = tabsRef.current;
+    const tab = row?.children[active] as HTMLElement | undefined;
+    if (!row || !tab || row.scrollWidth <= row.clientWidth) return;
+    row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2, behavior: "smooth" });
+  }, [active]);
+
+  // Below md the track is as tall as the slide on screen, not the tallest
+  // one: on a phone the slides stack into very different heights, and
+  // stretching them all to the tallest left a screen of empty card under the
+  // short ones. From md up the slides are side-by-side layouts of similar
+  // height, so they stay stretched and the page doesn't jump on autoplay.
+  useEffect(() => {
+    const slide = trackRef.current?.children[active] as HTMLElement | undefined;
+    if (!slide) return;
+    const wide = window.matchMedia("(min-width: 768px)");
+    const observer = new ResizeObserver(() =>
+      setTrackHeight(wide.matches ? undefined : slide.offsetHeight),
+    );
+    observer.observe(slide);
+    return () => observer.disconnect();
+  }, [active]);
+
   const autoplay = inView && !paused && !reduceMotion && slides.length > 1;
 
   useEffect(() => {
@@ -84,7 +111,14 @@ export function LaunchCarousel({ slides }: { slides: LaunchSlide[] }) {
       onBlurCapture={() => setPaused(false)}
     >
       <div className="mb-4 flex items-center justify-between gap-3">
-        <div role="tablist" aria-label="Choose a launch" className="flex gap-2">
+        {/* Too wide for a phone: it scrolls sideways there, bleeding to the
+            screen edge, instead of widening the whole page. */}
+        <div
+          ref={tabsRef}
+          role="tablist"
+          aria-label="Choose a launch"
+          className="relative -mx-4 flex min-w-0 gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden"
+        >
           {slides.map((slide, i) => (
             <button
               key={slide.id}
@@ -94,7 +128,7 @@ export function LaunchCarousel({ slides }: { slides: LaunchSlide[] }) {
               aria-controls={`launch-slide-${slide.id}`}
               onClick={() => goTo(i)}
               className={cn(
-                "relative overflow-hidden rounded-full border px-3.5 py-1.5 font-mono whitespace-nowrap sm:px-4 text-[11px] tracking-[0.18em] uppercase transition-colors",
+                "relative shrink-0 overflow-hidden rounded-full border px-3.5 py-2 font-mono whitespace-nowrap sm:px-4 sm:py-1.5 text-[11px] tracking-[0.18em] uppercase transition-colors",
                 i === active
                   ? "border-brand-ink/60 bg-brand/10 text-brand-ink"
                   : "border-line text-muted hover:border-border-strong hover:text-ink",
@@ -126,7 +160,8 @@ export function LaunchCarousel({ slides }: { slides: LaunchSlide[] }) {
 
       <div
         ref={trackRef}
-        className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        style={{ height: trackHeight }}
+        className="flex snap-x snap-mandatory items-start overflow-x-auto md:items-stretch overflow-y-hidden overscroll-x-contain transition-[height] duration-300 ease-out motion-reduce:transition-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {slides.map((slide, i) => (
           <div

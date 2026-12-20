@@ -244,6 +244,8 @@ export function GiftWheelButton({ className }: { className?: string }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
+        // The label is hidden on phones, where only the gift icon shows.
+        aria-label="Free spin"
         className={cn(
           "relative inline-flex items-center gap-2 rounded-lg border border-brand-ink/40 bg-brand/10 px-2.5 py-1.5 text-label font-semibold text-brand-ink transition-colors hover:border-brand-ink hover:bg-brand/20",
           className,

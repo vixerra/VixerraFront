@@ -382,13 +382,16 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header
           className={cn(
-            "sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between border-b px-4 transition-colors duration-300 lg:px-8",
+            "sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between gap-2 border-b px-4 transition-colors duration-300 lg:px-8",
             scrolled
               ? "border-line bg-surface-app/80 backdrop-blur-md"
               : "border-transparent bg-surface-app",
           )}
         >
-          <div className="flex items-center gap-3 lg:hidden">
+          {/* On a phone the bar holds menu, logo, help, gift, credits and the
+              account button in 343px: the logo drops to its mark under sm,
+              and the gaps tighten, or the account button fell off screen. */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3 lg:hidden">
             <Button
               variant="ghost"
               size="icon"
@@ -397,12 +400,15 @@ export function AppShell({ children }: { children: ReactNode }) {
             >
               <Menu className="size-5" />
             </Button>
-            <Logo href="/dashboard" />
+            <Logo href="/dashboard" iconOnly className="sm:hidden" />
+            <Logo href="/dashboard" className="hidden sm:inline-flex" />
           </div>
           <div className="hidden lg:block" />
 
-          <div className="flex items-center gap-3">
-            <PageGuide />
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
+            {/* Under 360px (a 320px phone) there's no room for all of them;
+                the page guide is the one that can wait for a wider screen. */}
+            <PageGuide className="max-[359px]:hidden" />
             {/* Renders nothing once this account has spun. */}
             <GiftWheelButton />
             <CreditsBadge />
