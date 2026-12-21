@@ -250,7 +250,16 @@ function SpinOutcome({ wheel, onClose }: { wheel: WheelState; onClose: () => voi
   );
 }
 
-function GiftWheelDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+export function GiftWheelDialog({
+  open,
+  onOpenChange,
+  title = "Your gift wheel",
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  /** The exit-intent prompt says why it interrupted (WheelExitIntent). */
+  title?: string;
+}) {
   const reduceMotion = useReducedMotion();
   const { data: wheel } = useWheel();
   const spin = useSpinWheel();
@@ -292,7 +301,7 @@ function GiftWheelDialog({ open, onOpenChange }: { open: boolean; onOpenChange: 
       open={open}
       // No closing mid-spin: the prize is already decided, but the reveal is the point.
       onOpenChange={(next) => (phase === "spinning" ? undefined : onOpenChange(next))}
-      title="Your gift wheel"
+      title={title}
       description="One free spin per account."
       className="max-w-md"
     >

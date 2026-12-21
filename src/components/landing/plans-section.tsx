@@ -5,6 +5,7 @@ import { ArrowRight, Zap } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Reveal } from "@/components/marketing/reveal";
 import { PlanBonusBanner, PlanFeatureList } from "@/components/pricing/plan-feature-list";
+import { PlanReassurance } from "@/components/pricing/plan-reassurance";
 import {
   BillingIntervalProvider,
   BillingIntervalToggle,
@@ -189,6 +190,8 @@ function Plans() {
             );
           })}
         </div>
+
+        <PlanReassurance className="mt-8" />
 
         <Reveal className="mt-10">
           <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-dashed border-line px-6 py-5 text-center sm:flex-row sm:text-left">

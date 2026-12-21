@@ -17,6 +17,8 @@ import { TrustBar } from "@/components/landing/trust-bar";
 import { Testimonials } from "@/components/landing/testimonials";
 import { FaqAccordion } from "@/components/landing/faq-accordion";
 import { CtaSection } from "@/components/landing/cta-section";
+import { LandingStickyCta } from "@/components/landing/landing-sticky-cta";
+import { WheelExitIntent } from "@/components/wheel/wheel-exit-intent";
 import { HOME_PROMO } from "@/lib/home-promo";
 
 export const metadata: Metadata = {
@@ -51,6 +53,8 @@ export default function LandingPage() {
       <PlansSection />
       <FaqAccordion />
       <CtaSection />
+      <LandingStickyCta />
+      <WheelExitIntent />
     </>
   );
 }

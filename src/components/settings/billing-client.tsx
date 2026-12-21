@@ -311,7 +311,11 @@ export function BillingClient() {
   const promoRemembered = !urlPromo && !!promoParam;
   const pickedTier = TIERS.find((t) => t === planParam) ?? null;
   // The period picked on the pricing page (?interval=annual).
-  const pickedInterval: BillingInterval | null = searchParams.get("interval") === "annual" ? "annual" : null;
+  const pickedInterval: BillingInterval | null = searchParams.get("interval") === "annual"
+      ? "annual"
+      : searchParams.get("interval") === "monthly"
+        ? "monthly"
+        : null;
   const [portalLoading, setPortalLoading] = useState(false);
   // One code for the whole page: it can cover plans, packs or both, and the
   // cards below show where it applies.

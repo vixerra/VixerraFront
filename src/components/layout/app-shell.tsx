@@ -39,6 +39,7 @@ import { Tooltip } from "@/components/ui/tooltip";
 import { useSidebarCollapsed, setSidebarCollapsed } from "@/components/providers/sidebar-provider";
 import { useWorkspace } from "@/components/providers/workspace-provider";
 import { GiftWheelButton } from "@/components/wheel/gift-wheel";
+import { LowCreditsBanner } from "@/components/upgrade/low-credits-banner";
 import {
   DropdownRoot,
   DropdownTrigger,
@@ -455,6 +456,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <main className="flex-1 p-4 lg:p-8">
           <PaymentHoldBanner />
+          <LowCreditsBanner />
           {children}
         </main>
       </div>

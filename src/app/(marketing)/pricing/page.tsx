@@ -35,6 +35,7 @@ import {
 } from "@/components/pricing/pricing-promo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqPageJsonLd } from "@/lib/faqs";
+import { PlanReassurance } from "@/components/pricing/plan-reassurance";
 import { pricingProductJsonLd, softwareApplicationJsonLd } from "@/lib/structured-data";
 import { openGraph } from "@/lib/seo";
 
@@ -198,6 +199,7 @@ export default function PricingPage() {
               );
             })}
           </div>
+          <PlanReassurance className="mt-8" />
         </BillingIntervalProvider>
       </PricingPromoProvider>
 

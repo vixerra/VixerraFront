@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { useState } from "react";
 import { Loader2, Sparkles, Zap } from "lucide-react";
 import { Tooltip } from "@/components/ui/tooltip";
+import { UpgradeDialog } from "@/components/upgrade/upgrade-dialog";
 import { cn } from "@/lib/utils";
 
 /**
@@ -58,6 +59,7 @@ export function CreditsSubmitPill({
   hideCost?: boolean;
   className?: string;
 }) {
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
   const unaffordable = balance !== undefined && credits > balance;
   const unit = `credit${credits === 1 ? "" : "s"}`;
   // A promotional run (the first AI influencer portrait) — said as "Free",
@@ -88,15 +90,28 @@ export function CreditsSubmitPill({
   // greyed-out button sold nothing: the way out lived in a hover tooltip,
   // which a phone never shows. So a blocked control becomes the way out —
   // billing — with the reason spelled out under it rather than on hover.
+  // It opens the plans right here (UpgradeDialog), one click from Stripe,
+  // instead of leaving the idea behind for the billing page.
   if (blocked && !loading) {
     return (
       <div className={cn("flex flex-col gap-2", fullWidth ? "w-full" : "items-center")}>
-        <Link href="/settings/billing" aria-label={hint} className={cn(shape, className)}>
+        <button
+          type="button"
+          onClick={() => setUpgradeOpen(true)}
+          aria-label={hint}
+          className={cn(shape, className)}
+        >
           <Zap className="size-4" aria-hidden="true" />
           {blockedReason ? "Upgrade plan" : "Get more credits"}
-        </Link>
+        </button>
         {/* hideTooltip callers already print blockedReason themselves. */}
         {!hideTooltip && <p className="text-center text-caption text-muted">{hint}</p>}
+        <UpgradeDialog
+          open={upgradeOpen}
+          onOpenChange={setUpgradeOpen}
+          reason={hint}
+          kind={blockedReason ? "plan" : "credits"}
+        />
       </div>
     );
   }

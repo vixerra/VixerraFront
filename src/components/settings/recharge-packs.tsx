@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Zap } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -42,6 +42,16 @@ export function RechargePacks({
   const confirm = useConfirm();
   const invalidateCredits = useInvalidateCredits();
   const [loadingPack, setLoadingPack] = useState<RechargePackId | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // Sent here from the composer (#recharge): the packs only render once the
+  // billing data has loaded, after the browser gave up on the hash, so
+  // scroll to them here.
+  useEffect(() => {
+    if (window.location.hash === "#recharge") {
+      rootRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, []);
 
   async function buy(packId: RechargePackId, credits: number) {
     const pack = RECHARGE_PACKS.find((p) => p.id === packId);
@@ -113,7 +123,7 @@ export function RechargePacks({
   }
 
   return (
-    <div>
+    <div id="recharge" ref={rootRef} className="scroll-mt-24">
       <h3 className="text-label font-semibold text-ink">Buy more credits</h3>
       <p className="mt-1 text-caption text-muted">
         Top up any time — these credits never expire and stack on top of your
